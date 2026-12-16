@@ -1,0 +1,388 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 25px;
+      background-color: #ffffff;
+      color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0f0f0f;
+      font-size: 24px;
+      text-decoration: underline;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-container {
+      width: 760px;
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: #1e1f2d;
+      border: 1px solid #2b2f6b;
+      padding: 22px 24px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .label-col {
+      width: 175px;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .input-col {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      font-size: 13px;
+      padding: 4px 6px;
+      border: 1px solid #555;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #f3f4ff;
+      margin-left: 8px;
+    }
+
+    .dob-selects select {
+      margin-right: 8px;
+      padding: 3px 6px;
+    }
+
+    .inline-group label {
+      margin-right: 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .inline-group input[type="radio"],
+    .inline-group input[type="checkbox"] {
+      vertical-align: middle;
+      margin-right: 3px;
+    }
+
+    textarea {
+      width: 340px;
+      max-width: 100%;
+      height: 75px;
+      resize: both;
+    }
+
+    .others-row {
+      margin-top: 8px;
+    }
+
+    .others-row input[type="text"] {
+      width: 150px;
+      margin-left: 6px;
+    }
+
+    table.qual-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    table.qual-table th {
+      font-weight: bold;
+      text-align: center;
+      padding: 4px 6px;
+    }
+
+    table.qual-table th:nth-child(2),
+    table.qual-table td:nth-child(2) {
+      text-align: left;
+    }
+
+    table.qual-table td {
+      padding: 3px 5px;
+      text-align: center;
+    }
+
+    table.qual-table input[type="text"] {
+      width: 100%;
+      padding: 3px 5px;
+      font-size: 12px;
+    }
+
+    .table-hints {
+      display: flex;
+      font-size: 11px;
+      color: #f3f4ff;
+      margin-top: 2px;
+    }
+
+    .table-hints .col-sl { width: 8%; }
+    .table-hints .col-exam { width: 22%; }
+    .table-hints .col-board { width: 28%; text-align: center; }
+    .table-hints .col-perc { width: 24%; text-align: center; }
+    .table-hints .col-year { width: 18%; }
+
+    .btn-group {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    button {
+      padding: 4px 12px;
+      font-size: 13px;
+      margin: 0 4px;
+      cursor: pointer;
+      background-color: #efefef;
+      color: #000000;
+      border: 1px solid #333;
+      border-radius: 2px;
+    }
+
+    button:hover {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>STUDENT REGISTRATION FORM</h1>
+
+  <form class="form-container" action="#" method="post">
+    <!-- First Name -->
+    <div class="form-row">
+      <div class="label-col"><label for="first_name">First Name</label></div>
+      <div class="input-col">
+        <input type="text" id="first_name" name="first_name" maxlength="30" pattern="[A-Za-z]{1,30}" />
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-row">
+      <div class="label-col"><label for="last_name">Last Name</label></div>
+      <div class="input-col">
+        <input type="text" id="last_name" name="last_name" maxlength="30" pattern="[A-Za-z]{1,30}" />
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="form-row">
+      <div class="label-col">Date of Birth</div>
+      <div class="input-col dob-selects">
+        <select name="dob_day" aria-label="Day">
+          <option value="">Day:</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+          <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+          <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+          <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+          <option value="19">19</option><option value="20">20</option><option value="21">21</option>
+          <option value="22">22</option><option value="23">23</option><option value="24">24</option>
+          <option value="25">25</option><option value="26">26</option><option value="27">27</option>
+          <option value="28">28</option><option value="29">29</option><option value="30">30</option>
+          <option value="31">31</option>
+        </select>
+
+        <select name="dob_month" aria-label="Month">
+          <option value="">Month:</option>
+          <option value="Jan">Jan</option><option value="Feb">Feb</option><option value="Mar">Mar</option>
+          <option value="Apr">Apr</option><option value="May">May</option><option value="Jun">Jun</option>
+          <option value="Jul">Jul</option><option value="Aug">Aug</option><option value="Sep">Sep</option>
+          <option value="Oct">Oct</option><option value="Nov">Nov</option><option value="Dec">Dec</option>
+        </select>
+
+        <select name="dob_year" aria-label="Year">
+          <option value="">Year:</option>
+          <option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option>
+          <option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option>
+          <option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option>
+          <option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Email ID -->
+    <div class="form-row">
+      <div class="label-col"><label for="email">Email ID</label></div>
+      <div class="input-col">
+        <input type="email" id="email" name="email" />
+      </div>
+    </div>
+
+    <!-- Mobile Number -->
+    <div class="form-row">
+      <div class="label-col"><label for="mobile">Mobile Number</label></div>
+      <div class="input-col">
+        <input type="text" id="mobile" name="mobile" maxlength="10" pattern="[0-9]{10}" />
+        <span class="hint">(10 digit number)</span>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="form-row">
+      <div class="label-col">Gender</div>
+      <div class="input-col inline-group">
+        <label><input type="radio" name="gender" value="Male" /> Male</label>
+        <label><input type="radio" name="gender" value="Female" /> Female</label>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="form-row">
+      <div class="label-col"><label for="address">Address</label></div>
+      <div class="input-col">
+        <textarea id="address" name="address"></textarea>
+      </div>
+    </div>
+
+    <!-- City -->
+    <div class="form-row">
+      <div class="label-col"><label for="city">City</label></div>
+      <div class="input-col">
+        <input type="text" id="city" name="city" maxlength="30" pattern="[A-Za-z]{1,30}" />
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+    </div>
+
+    <!-- Pin Code -->
+    <div class="form-row">
+      <div class="label-col"><label for="pincode">Pin Code</label></div>
+      <div class="input-col">
+        <input type="text" id="pincode" name="pincode" maxlength="6" pattern="[0-9]{6}" />
+        <span class="hint">(6 digit number)</span>
+      </div>
+    </div>
+
+    <!-- State -->
+    <div class="form-row">
+      <div class="label-col"><label for="state">State</label></div>
+      <div class="input-col">
+        <input type="text" id="state" name="state" maxlength="30" pattern="[A-Za-z]{1,30}" />
+        <span class="hint">(max 30 characters a-z and A-Z)</span>
+      </div>
+    </div>
+
+    <!-- Country -->
+    <div class="form-row">
+      <div class="label-col"><label for="country">Country</label></div>
+      <div class="input-col">
+        <input type="text" id="country" name="country" value="India" />
+      </div>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="form-row">
+      <div class="label-col">Hobbies</div>
+      <div class="input-col inline-group">
+        <label><input type="checkbox" name="hobbies" value="Drawing" /> Drawing</label>
+        <label><input type="checkbox" name="hobbies" value="Singing" /> Singing</label>
+        <label><input type="checkbox" name="hobbies" value="Dancing" /> Dancing</label>
+        <label><input type="checkbox" name="hobbies" value="Sketching" /> Sketching</label>
+        <div class="others-row">
+          <label><input type="checkbox" name="hobbies" value="Others" /> Others</label>
+          <input type="text" name="other_hobby" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Qualification -->
+    <div class="form-row">
+      <div class="label-col">Qualification</div>
+      <div class="input-col">
+        <table class="qual-table">
+          <thead>
+            <tr>
+              <th>Sl.No.</th>
+              <th>Examination</th>
+              <th>Board</th>
+              <th>Percentage</th>
+              <th>Year of Passing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Class X</td>
+              <td><input type="text" name="board_10" maxlength="10" /></td>
+              <td><input type="text" name="perc_10" pattern="^\d{1,3}(\.\d{1,2})?$" /></td>
+              <td><input type="text" name="year_10" maxlength="4" /></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Class XII</td>
+              <td><input type="text" name="board_12" maxlength="10" /></td>
+              <td><input type="text" name="perc_12" pattern="^\d{1,3}(\.\d{1,2})?$" /></td>
+              <td><input type="text" name="year_12" maxlength="4" /></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Graduation</td>
+              <td><input type="text" name="board_grad" maxlength="10" /></td>
+              <td><input type="text" name="perc_grad" pattern="^\d{1,3}(\.\d{1,2})?$" /></td>
+              <td><input type="text" name="year_grad" maxlength="4" /></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Masters</td>
+              <td><input type="text" name="board_masters" maxlength="10" /></td>
+              <td><input type="text" name="perc_masters" pattern="^\d{1,3}(\.\d{1,2})?$" /></td>
+              <td><input type="text" name="year_masters" maxlength="4" /></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-hints">
+          <div class="col-sl"></div>
+          <div class="col-exam"></div>
+          <div class="col-board">(10 char max)</div>
+          <div class="col-perc">(upto 2 decimal)</div>
+          <div class="col-year"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses Applied For -->
+    <div class="form-row">
+      <div class="label-col">Courses<br />Applied For</div>
+      <div class="input-col inline-group" style="padding-top: 8px;">
+        <label><input type="radio" name="course" value="BCA" /> BCA</label>
+        <label><input type="radio" name="course" value="B.Com" /> B.Com</label>
+        <label><input type="radio" name="course" value="B.Sc" /> B.Sc</label>
+        <label><input type="radio" name="course" value="B.A" /> B.A</label>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+
+</body>
+</html>
